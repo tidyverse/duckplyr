@@ -1,5 +1,12 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# duckplyr 1.2.2.9002 (2026-12-03)
+
+## Chore
+
+- Auto-update from GitHub Actions (#974).
+
+
 # duckplyr 1.2.2.9001 (2026-11-28)
 
 ## Bug fixes
