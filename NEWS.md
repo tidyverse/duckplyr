@@ -1,5 +1,215 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# duckplyr 1.2.2.9003 (2026-12-08)
+
+## Chore
+
+- Declare every vignette builder in DESCRIPTION.
+
+  - chore: Tidy DESCRIPTION with usethis::use_tidy_description()
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - chore: Run use_tidy_description() until DESCRIPTION is stable
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - chore: Declare every vignette builder in DESCRIPTION
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+- Tidy DESCRIPTION with usethis::use_tidy_description().
+
+  - chore: Tidy DESCRIPTION with usethis::use_tidy_description()
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - chore: Run use_tidy_description() until DESCRIPTION is stable
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+## Continuous integration
+
+- Move the release workflows to the shared reusable workflows.
+
+  - feat(ci): Render the README by default, with `false` to opt out (https://github.com/cynkra/cynkratemplate/issues/153)
+
+  From https://github.com/cynkra/cynkratemplate/commit/c2f5a4897aefe3c549aa0339dd8f2e6eb264c164.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - ci: Check pull requests against release branches (https://github.com/cynkra/cynkratemplate/issues/163)
+
+  From https://github.com/cynkra/cynkratemplate/commit/f158c527768fd1218518def0d550c926d924eff4.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - ci: Skip checks for documentation-only pull requests (https://github.com/cynkra/cynkratemplate/issues/101)
+
+  From https://github.com/cynkra/cynkratemplate/commit/f9a6eea8eda08c44621cd2df1ebd90f5a69cd1c8.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - feat(ci): Build the source tarball once per check run, check that file, and upload it (https://github.com/cynkra/cynkratemplate/issues/162)
+
+  From https://github.com/cynkra/cynkratemplate/commit/68604c08be50ce55d9323a04535c58e20ce48e2f.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - ci: Call the shared tarball actions at `@main` (https://github.com/cynkra/cynkratemplate/issues/167)
+
+  From https://github.com/cynkra/cynkratemplate/commit/c476eb732f3b9d2dc386cacff76aecd055c6ecef.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - feat(ci): Delete a PR's head branch once the PR is closed (https://github.com/cynkra/cynkratemplate/issues/169)
+
+  From https://github.com/cynkra/cynkratemplate/commit/70dc358d85e0353c36d4b9c1eb74d76a9bb1622f.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - ci: Move the common actions to their latest major versions (https://github.com/cynkra/cynkratemplate/issues/171)
+
+  From https://github.com/cynkra/cynkratemplate/commit/57432b7ee34e2950bae656e165b26b96236a200d.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - ci: Remove reverse dependencies recursively before checking (https://github.com/cynkra/cynkratemplate/issues/173)
+
+  From https://github.com/cynkra/cynkratemplate/commit/a97b3a52619ab1f64149ec33eb4b11ec282526e5.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - ci: Accept snapshots even when the package masks base functions (https://github.com/cynkra/cynkratemplate/issues/174)
+
+  From https://github.com/cynkra/cynkratemplate/commit/20697980d741596fe7d02d1baf9563dc96f85130.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - ci: Call the reusable release workflows of r-release-actions
+
+  The CRAN submission, release gate, builder checks and release status are now thin callers of
+  krlmlr/r-release-actions at `@main`, and the local release actions they used are gone.
+  The submission and the builders take the tarball that a green run of R-CMD-check.yaml on the same commit
+  built, recompressed with pigz -11, checked and uploaded, dispatched with `cran-submission=true`, instead of building their own.
+  `builders.yaml` replaces `winbuilder.yaml` and adds macbuilder, and `release-status.yaml` replaces `cran-release.yaml`.
+  The release process in the header of `cran-submission.yaml` now uses `vX.Y-<name>` release branches,
+  a checklist pull request instead of a checklist issue, and a tag written at acceptance.
+  Each caller runs only on tidyverse/duckplyr.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  (cherry picked from commit 64f1bed55f6d036061fb5a1f273ff6cef976e63c)
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - ci: Run the release workflows in the fork that releases duckplyr
+
+  The callers of r-release-actions now run on krlmlr/duckplyr, where duckplyr's releases are submitted,
+  and their dispatch commands name it.
+  The header of `cran-submission.yaml` adds what the reusable workflow expects from a fork:
+  the branch head, a check run and the checklist pull request in the fork,
+  and the printed commands that bring tidyverse/duckplyr in line by hand.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  (cherry picked from commit 20806e6a6b1aa1c7d911894f87de88d6974176fd)
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+- Sync workflows with cynkra/cynkratemplate.
+
+  - feat(ci): Render the README by default, with `false` to opt out (https://github.com/cynkra/cynkratemplate/issues/153)
+
+  From https://github.com/cynkra/cynkratemplate/commit/c2f5a4897aefe3c549aa0339dd8f2e6eb264c164.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - ci: Check pull requests against release branches (https://github.com/cynkra/cynkratemplate/issues/163)
+
+  From https://github.com/cynkra/cynkratemplate/commit/f158c527768fd1218518def0d550c926d924eff4.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - ci: Skip checks for documentation-only pull requests (https://github.com/cynkra/cynkratemplate/issues/101)
+
+  From https://github.com/cynkra/cynkratemplate/commit/f9a6eea8eda08c44621cd2df1ebd90f5a69cd1c8.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - feat(ci): Build the source tarball once per check run, check that file, and upload it (https://github.com/cynkra/cynkratemplate/issues/162)
+
+  From https://github.com/cynkra/cynkratemplate/commit/68604c08be50ce55d9323a04535c58e20ce48e2f.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - ci: Call the shared tarball actions at `@main` (https://github.com/cynkra/cynkratemplate/issues/167)
+
+  From https://github.com/cynkra/cynkratemplate/commit/c476eb732f3b9d2dc386cacff76aecd055c6ecef.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - feat(ci): Delete a PR's head branch once the PR is closed (https://github.com/cynkra/cynkratemplate/issues/169)
+
+  From https://github.com/cynkra/cynkratemplate/commit/70dc358d85e0353c36d4b9c1eb74d76a9bb1622f.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - ci: Move the common actions to their latest major versions (https://github.com/cynkra/cynkratemplate/issues/171)
+
+  From https://github.com/cynkra/cynkratemplate/commit/57432b7ee34e2950bae656e165b26b96236a200d.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - ci: Remove reverse dependencies recursively before checking (https://github.com/cynkra/cynkratemplate/issues/173)
+
+  From https://github.com/cynkra/cynkratemplate/commit/a97b3a52619ab1f64149ec33eb4b11ec282526e5.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - ci: Accept snapshots even when the package masks base functions (https://github.com/cynkra/cynkratemplate/issues/174)
+
+  From https://github.com/cynkra/cynkratemplate/commit/20697980d741596fe7d02d1baf9563dc96f85130.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+## Testing
+
+- Compare the fallback config snapshots as text.
+
+  fallback_config() writes the config with write.dcf() in text mode,
+  so Windows writes CRLF line endings,
+  while the stored snapshots, as shipped in a source tarball built on Linux, have LF.
+  Comparing them with compare_file_text() ignores the line endings.
+
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  Staged-in: https://github.com/krlmlr/duckplyr/pull/60
+
+
 # duckplyr 1.2.2.9002 (2026-12-03)
 
 ## Chore
