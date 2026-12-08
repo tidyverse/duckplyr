@@ -29,7 +29,7 @@ df <-
   duckplyr::duckdb_tibble(x = 1:3) |>
   mutate(y = x + 1)
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpCITJgC/duckdb
+#> ℹ /tmp/RtmpCvO16K/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -103,7 +103,7 @@ system.time(
     )
 )
 #>    user  system elapsed 
-#>    0.01    0.00    0.01
+#>   0.007   0.000   0.007
 ```
 
 Setting up the pipeline is fast, the size of the data does not affect
@@ -160,7 +160,7 @@ available when accessed:
 
 system.time(mean_arr_delay_ewr$mean_arr_delay[[1]])
 #>    user  system elapsed 
-#>   0.023   0.001   0.020
+#>   0.015   0.002   0.014
 ```
 
 ### Comparison
@@ -197,7 +197,7 @@ system.time(
     )
 )
 #>    user  system elapsed 
-#>   0.039   0.009   0.047
+#>   0.028   0.003   0.032
 ```
 
 See also the [duckplyr: dplyr Powered by

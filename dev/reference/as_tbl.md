@@ -37,7 +37,7 @@ df
 tbl <- as_tbl(df)
 tbl
 #> # A query:  ?? x 1
-#> # Database: DuckDB 2.0.1 [unknown@Linux 7.0.0-1020-azure:R 4.6.2//tmp/RtmpX7ax2C/duckplyr/duckplyr567a43de96e8.duckdb]
+#> # Database: DuckDB 2.0.1 [unknown@Linux 7.0.0-1020-azure:R 4.6.2//tmp/RtmpJ05MAX/duckplyr/duckplyr55e47d5d7ff2.duckdb]
 #>       a
 #>   <int>
 #> 1     1
