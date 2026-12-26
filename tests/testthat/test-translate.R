@@ -436,3 +436,113 @@ test_that("coalesce with two arguments works", {
     rel_translate(quo(coalesce(a, b)), df)
   })
 })
+
+test_that(".data[[...]] and .env[[...]] translate without fallback", {
+  withr::local_envvar(DUCKPLYR_FORCE = TRUE)
+
+  df <- data.frame(x = 1:3, v = c("a", "b", "c"))
+  v <- "x"
+  cols <- list("x")
+  b <- 10
+
+  expect_identical(
+    rel_translate(quo(.data[[v]] * 2), df),
+    rel_translate(quo(x * 2), df)
+  )
+  expect_identical(
+    rel_translate(quo(.data[[cols[[1]]]] * 2), df),
+    rel_translate(quo(x * 2), df)
+  )
+  expect_identical(
+    rel_translate(quo(.env[["b"]]), df),
+    rel_translate(quo(.env$b), df)
+  )
+
+  missing <- 99
+  expect_error(rel_translate(quo(.data[["missing"]]), df))
+  expect_error(rel_translate(quo(.data[[1]]), df))
+  expect_error(
+    rel_translate(quo(x[[1]]), df),
+    "Can't translate function"
+  )
+
+  d <- duckdb_tibble(x = 1:3, v = c("a", "b", "c"), .prudence = "stingy")
+  expect_equal(
+    collect(mutate(d, y = .data[[v]] * 2, .keep = "used")),
+    tibble::tibble(x = 1:3, y = c(2, 4, 6))
+  )
+  expect_equal(
+    collect(filter(d, .data[[v]] > 1)),
+    tibble::tibble(x = 2:3, v = c("b", "c"))
+  )
+  expect_equal(
+    collect(summarise(d, m = mean(.data[[v]]))),
+    tibble::tibble(m = 2)
+  )
+  expect_equal(
+    collect(arrange(d, desc(.data[[v]]))),
+    tibble::tibble(x = 3:1, v = c("c", "b", "a"))
+  )
+  vb <- "b"
+  expect_equal(
+    collect(mutate(d, y = .env[[vb]])),
+    tibble::tibble(x = 1:3, v = c("a", "b", "c"), y = 10)
+  )
+})
+
+test_that("embedded {{ }} translates without fallback", {
+  withr::local_envvar(DUCKPLYR_FORCE = TRUE)
+
+  d <- duckdb_tibble(x = 1:3, z = c(30, 10, 20), .prudence = "stingy")
+
+  double_col <- function(data, var) {
+    mutate(data, y = {{ var }} * 2)
+  }
+  expect_equal(
+    collect(double_col(d, x)),
+    tibble::tibble(x = 1:3, z = c(30, 10, 20), y = c(2, 4, 6))
+  )
+
+  inner_fn <- function(data, var, k = 2) {
+    mutate(data, y = {{ var }} * k, .keep = "used")
+  }
+  outer_fn <- function(data) {
+    offset <- 10
+    inner_fn(data, x + offset, k = 3)
+  }
+  expect_equal(
+    collect(outer_fn(d)),
+    tibble::tibble(x = 1:3, y = c(33, 36, 39))
+  )
+
+  filter_gt <- function(data, var, val) {
+    filter(data, {{ var }} > val)
+  }
+  expect_equal(
+    collect(filter_gt(d, x, 1L)),
+    tibble::tibble(x = 2:3, z = c(10, 20))
+  )
+
+  mean_col <- function(data, var, na_rm = TRUE) {
+    summarise(data, m = mean({{ var }}, na.rm = {{ na_rm }}))
+  }
+  d_na <- duckdb_tibble(x = c(1, NA, 3), .prudence = "stingy")
+  expect_equal(collect(mean_col(d_na, x, TRUE)), tibble::tibble(m = 2))
+  expect_equal(collect(mean_col(d_na, x, FALSE)), tibble::tibble(m = NA_real_))
+
+  desc_col <- function(data, var) {
+    arrange(data, desc({{ var }}))
+  }
+  expect_equal(
+    collect(desc_col(d, z)),
+    tibble::tibble(x = c(1L, 3L, 2L), z = c(30, 20, 10))
+  )
+
+  ind_col <- function(data, col_name) {
+    mutate(data, y = .data[[{{ col_name }}]] * 2)
+  }
+  expect_equal(
+    collect(ind_col(d, "x"))$y,
+    c(2, 4, 6)
+  )
+})

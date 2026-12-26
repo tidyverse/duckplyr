@@ -103,7 +103,7 @@ rel_find_packages <- function(name) {
     # "length" = "base",
     # ".data$" = "dplyr",
     "sd" = "stats",
-    # "[[" = "base", # won't implement?
+    "[[" = "base", # very special, only for .data and .env
     # "gsub" = "base",
     # "str_detect" = "stringr",
     "median" = "stats",
@@ -240,6 +240,9 @@ rel_find_call <- function(fun, env, call = caller_env()) {
 }
 
 infer_class_of_expr <- function(expr, data) {
+  while (is_quosure(expr)) {
+    expr <- quo_get_expr(expr)
+  }
   if (typeof(expr) == "symbol") {
     name <- as.character(expr)
     if (name %in% names(data)) {
@@ -422,6 +425,55 @@ rel_translate_lang <- function(
       meta_ext_register()
       return(coalesce)
     },
+    "[[" = {
+      if (length(expr) != 3 || any(names2(expr) != "")) {
+        cli::cli_abort(
+          "Can't translate function {.code {expr_deparse(expr[[1]])}()}.",
+          call = call
+        )
+      }
+      if (is_symbol(expr[[2]], ".data")) {
+        var_name <- eval_tidy(expr[[3]], env = env)
+        if (!is_string(var_name)) {
+          cli::cli_abort(
+            "Must subset {.code .data} with a single string.",
+            call = call
+          )
+        }
+        if (!(var_name %in% names(data))) {
+          cli::cli_abort(
+            "Column {.var {var_name}} not found in {.code .data}.",
+            call = call
+          )
+        }
+        return(do_translate(sym(var_name), in_window = in_window))
+      } else if (is_symbol(expr[[2]], ".env")) {
+        var_name <- eval_tidy(
+          expr[[3]],
+          data = new_failing_mask(names(data)),
+          env = env
+        )
+        if (!is_string(var_name) || !nzchar(var_name)) {
+          cli::cli_abort(
+            "Must subset {.code .env} with a single non-empty string.",
+            call = call
+          )
+        }
+        if (exists(var_name, envir = env)) {
+          return(do_translate(get(var_name, env), in_window = in_window))
+        } else {
+          cli::cli_abort(
+            "object not found, should also be triggered by the dplyr fallback",
+            call = call
+          )
+        }
+      } else {
+        cli::cli_abort(
+          "Can't translate function {.code {expr_deparse(expr[[1]])}()}.",
+          call = call
+        )
+      }
+    },
     "$" = {
       if (expr[[2]] == ".data") {
         return(do_translate(expr[[3]], in_window = in_window))
@@ -481,6 +533,7 @@ rel_translate_lang <- function(
         expr$digits <- as.integer(digits)
       }
     },
+    NULL
   )
 
   aliases <- c(
@@ -635,7 +688,7 @@ rel_translate_lang <- function(
 
     na_rm_expr <- expr$na.rm
     if (!is.null(na_rm_expr)) {
-      na_rm <- eval(na_rm_expr, env)
+      na_rm <- eval_tidy(na_rm_expr, env = env)
     } else {
       na_rm <- FALSE
     }
@@ -739,8 +792,15 @@ rel_translate <- function(
   used <- character()
   used_window <- FALSE
 
-  do_translate <- function(expr, in_window = FALSE, top_level = FALSE) {
-    stopifnot(!is_quosure(expr))
+  do_translate_env <- function(expr, env, in_window = FALSE, top_level = FALSE) {
+    if (is_quosure(expr)) {
+      return(do_translate_env(
+        quo_get_expr(expr),
+        env = quo_get_env(expr),
+        in_window = in_window,
+        top_level = top_level
+      ))
+    }
     switch(
       typeof(expr),
       character = ,
@@ -774,7 +834,14 @@ rel_translate <- function(
       #
       language = rel_translate_lang(
         expr,
-        do_translate,
+        function(sub_expr, in_window = FALSE, top_level = FALSE) {
+          do_translate_env(
+            sub_expr,
+            env = env,
+            in_window = in_window,
+            top_level = top_level
+          )
+        },
         data,
         env,
         partition,
@@ -793,7 +860,7 @@ rel_translate <- function(
     )
   }
 
-  out <- do_translate(expr, top_level = TRUE)
+  out <- do_translate_env(expr, env = env, top_level = TRUE)
 
   if (!is.null(alias) && !identical(alias, "")) {
     out <- relexpr_set_alias(out, alias)

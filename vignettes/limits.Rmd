@@ -267,12 +267,13 @@ duckplyr::duckdb_tibble(a = c(1, 2, 2, 3), .prudence = "stingy") |>
 
 ### Special cases
 
-`$` (`?Extract`) is implemented if the LHS is `.data` or `.env`:
+`$` and `[[` (`?Extract`) are implemented if the LHS is `.data` or `.env`:
 
 ```{r}
 b <- 4
+col <- "b"
 duckplyr::duckdb_tibble(a = 1, b = 2, .prudence = "stingy") |>
-  mutate(.data$a + .data$b, .env$b)
+  mutate(.data$a + .data[[col]], .env$b, .env[["b"]])
 ```
 
 `%in%` (`?match`) is implemented if the RHS is a constant with up to 100 values:
