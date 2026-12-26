@@ -792,7 +792,12 @@ rel_translate <- function(
   used <- character()
   used_window <- FALSE
 
-  do_translate_env <- function(expr, env, in_window = FALSE, top_level = FALSE) {
+  do_translate_env <- function(
+    expr,
+    env,
+    in_window = FALSE,
+    top_level = FALSE
+  ) {
     if (is_quosure(expr)) {
       return(do_translate_env(
         quo_get_expr(expr),
