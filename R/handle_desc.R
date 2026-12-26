@@ -8,6 +8,10 @@ handle_desc <- function(dots, call = caller_env()) {
   for (i in seq_along(dots)) {
     expr <- quo_get_expr(dots[[i]])
     env <- quo_get_env(dots[[i]])
+    while (is_quosure(expr)) {
+      env <- quo_get_env(expr)
+      expr <- quo_get_expr(expr)
+    }
 
     if (is_desc(expr, env, call)) {
       ascending[[i]] <- FALSE
@@ -19,6 +23,10 @@ handle_desc <- function(dots, call = caller_env()) {
 }
 
 is_desc <- function(expr, env, call) {
+  while (is_quosure(expr)) {
+    env <- quo_get_env(expr)
+    expr <- quo_get_expr(expr)
+  }
   if (!is.call(expr)) {
     return(FALSE)
   }
@@ -28,8 +36,8 @@ is_desc <- function(expr, env, call) {
       # Error handled elsewhere
       return(FALSE)
     }
-  } else if (expr[[1]][[1]] == "::") {
-    if (expr[[1]][[2]] != "dplyr") {
+  } else if (is.call(expr[[1]]) && expr[[1]][[1]] == "::") {
+    if (expr[[1]][[2]] != "dplyr" || expr[[1]][[3]] != "desc") {
       return(FALSE)
     }
   } else {
